@@ -28,136 +28,77 @@ button:hover{background:#26262f}
 </head>
 <body>
 <div class="caja">
-
 <div id="inicio">
 <h1>¿Existe Mowgli?</h1>
-<p class="sub">El caso de Sujit Kumar, el "niño gallina" de Fiyi.<br>
-Responde 18 preguntas y suma puntos.<br>
-Si aciertas varias seguidas, ganas puntos extra.</p>
+<p class="sub">El caso de Sujit Kumar, el "niño gallina" de Fiyi.<br>Responde 18 preguntas y suma puntos.<br>Si aciertas varias seguidas, ganas puntos extra.</p>
 <button class="prim" onclick="empezar()">Empezar</button>
 </div>
-
 <div id="juego" class="oculto">
-<div class="info">
-<span>Pregunta <b id="num">1</b>/18</span>
-<span>Puntos: <b id="pts">0</b></span>
-<span>Racha: <b id="rak">0</b></span>
-</div>
+<div class="info"><span>Pregunta <b id="num">1</b>/18</span><span>Puntos: <b id="pts">0</b></span><span>Racha: <b id="rak">0</b></span></div>
 <div class="barra"><div id="prog"></div></div>
 <p class="preg" id="txt"></p>
 <div id="opts"></div>
 <p class="msg" id="msg"></p>
 <button class="prim oculto" id="sig" onclick="siguiente()">Siguiente</button>
 </div>
-
 <div id="fin" class="oculto">
 <h1>¡Fin!</h1>
 <div class="puntos" id="total">0</div>
 <p class="sub" id="rango"></p>
 <button class="prim" onclick="empezar()">Jugar otra vez</button>
 </div>
-
 </div>
 <script>
 var Q=[
-["¿Cómo se llama el protagonista del caso?","Sujit Kumar",["Mowgli","Trigueros","Pedro Sanchez"]],
-["¿Qué apodo recibió Sujit?","El “niño gallina”",["El “niño pangolin”","El “niño mono”","El “niño perro”"]],
-["¿En qué país vivía?","Fiyi",["España","India","Australia"]],
-["¿Con qué animales se crio?","Con gallinas",["Con lobos","Con vacas","Con monos"]],
-["¿Dónde lo encerraron?","En un gallinero",["En una cueva","En una sauna","En un colegio"]],
-["¿Qué hacía Sujit como las gallinas?","Picotear y cacarear",["Ladrar","Nadar","Rugir"]],
-["¿Cómo se llama la mujer australiana que lo encontró?","Elizabeth Clayton",["María López","Jane Goodall","Wendy Smith"]],
-["¿Dónde estaba Sujit cuando lo encontraron?","En una residencia de ancianos, atado a una cama",["En un zoo","En un bar de copas","En un hospital de Australia"]],
-["¿Qué es un niño salvaje?","Un niño que crece aislado, sin relacionarse con otras personas",["Un niño que juega mucho","Un niño que vive en la ciudad","Un niño que juega mucho a la switch"]],
-["¿Qué le pasó a Sujit cuando lo encontraron?","No podía hablar ni andar",["No podía comer","No podía dormir","No podía ver"]],
-["¿Qué capacidad importante no llegó a desarrollar Sujit?","Hablar",["Andar","Reconocer colores","Pintar"]],
-["Verdadero o falso: hoy Sujit habla con normalidad.","Falso",["Verdadero","Solo habla inglés","Solo habla del atleti"]],
-["¿Qué aprendió Sujit en su recuperación?","Andar y pintar",["Pilotar un avión","Hablar cinco idiomas","Resolver problemas cuanticosr"]],
-["¿Qué enfermedad sufría Sujit?","Epilepsia",["Gripe","Sarampión","Ninguna"]],
-["¿Qué filósofo dijo que el ser humano necesita vivir en sociedad?","Aristóteles",["Diógenes","Newton","Pepe"]],
-["¿Cómo se llama el proceso por el que aprendemos las normas de la sociedad?","Socialización",["Alcolizacion","Respiración","Vacunación"]],
-["Sin socialización, ¿qué no se desarrolla bien?","El lenguaje y las habilidades sociales",["El color del pelo","La altura","La uña del dedo meñique"]],
-["¿Existe el ser humano al margen de la sociedad?","No: sin sociedad no llega a desarrollarse como persona",["Sí, nace sabiendo todo","Sí, aprende solo de los animales","Solo en las películas"]]
+"¿Cómo se llama el protagonista del caso?~Sujit Kumar~Mowgli~Trigueros~Pedro Sanchez",
+"¿Qué apodo recibió Sujit?~El “niño gallina”~El “niño pangolin”~El “niño mono”~El “niño perro”",
+"¿En qué país vivía?~Fiyi~España~India~Australia",
+"¿Con qué animales se crio?~Con gallinas~Con lobos~Con vacas~Con monos",
+"¿Dónde lo encerraron?~En un gallinero~En una cueva~En una sauna~En un colegio",
+"¿Qué hacía Sujit como las gallinas?~Picotear y cacarear~Ladrar~Nadar~Rugir",
+"¿Cómo se llama la mujer australiana que lo encontró?~Elizabeth Clayton~María López~Jane Goodall~Wendy Smith",
+"¿Dónde estaba Sujit cuando lo encontraron?~En una residencia de ancianos, atado a una cama~En un zoo~En un bar de copas~En un hospital de Australia",
+"¿Qué es un niño salvaje?~Un niño que crece aislado, sin relacionarse con otras personas~Un niño que juega mucho~Un niño que vive en la ciudad~Un niño que juega mucho a la switch",
+"¿Qué le pasó a Sujit cuando lo encontraron?~No podía hablar ni andar~No podía comer~No podía dormir~No podía ver",
+"¿Qué capacidad importante no llegó a desarrollar Sujit?~Hablar~Andar~Reconocer colores~Pintar",
+"Verdadero o falso: hoy Sujit habla con normalidad.~Falso~Verdadero~Solo habla inglés~Solo habla del atleti",
+"¿Qué aprendió Sujit en su recuperación?~Andar y pintar~Pilotar un avión~Hablar cinco idiomas~Resolver problemas cuanticosr",
+"¿Qué enfermedad sufría Sujit?~Epilepsia~Gripe~Sarampión~Ninguna",
+"¿Qué filósofo dijo que el ser humano necesita vivir en sociedad?~Aristóteles~Diógenes~Newton~Pepe",
+"¿Cómo se llama el proceso por el que aprendemos las normas de la sociedad?~Socialización~Alcolizacion~Respiración~Vacunación",
+"Sin socialización, ¿qué no se desarrolla bien?~El lenguaje y las habilidades sociales~El color del pelo~La altura~La uña del dedo meñique",
+"¿Existe el ser humano al margen de la sociedad?~No: sin sociedad no llega a desarrollarse como persona~Sí, nace sabiendo todo~Sí, aprende solo de los animales~Solo en las películas"
 ];
-
 var i=0,pt=0,ra=0,hecho=false,ops=[],buena=0;
-
 function id(x){return document.getElementById(x);}
-
-function barajar(a){
-for(var k=a.length-1;k>0;k--){
-var j=Math.floor(Math.random()*(k+1));
-var t=a[k];a[k]=a[j];a[j]=t;
-}
-return a;
-}
-
-function empezar(){
-i=0;pt=0;ra=0;hecho=false;
-id("inicio").className="oculto";
-id("fin").className="oculto";
-id("juego").className="";
-pintar();
-}
-
+function barajar(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function empezar(){i=0;pt=0;ra=0;hecho=false;id("inicio").className="oculto";id("fin").className="oculto";id("juego").className="";pintar();}
 function pintar(){
 hecho=false;
-var q=Q[i];
-ops=barajar([q[1]].concat(q[2]));
-buena=ops.indexOf(q[1]);
-id("num").innerHTML=i+1;
-id("pts").innerHTML=pt;
-id("rak").innerHTML=ra;
+var p=Q[i].split("~");
+ops=barajar(p.slice(1));
+buena=ops.indexOf(p[1]);
+id("num").innerHTML=i+1;id("pts").innerHTML=pt;id("rak").innerHTML=ra;
 id("prog").style.width=(i/Q.length*100)+"%";
-id("txt").innerHTML=q[0];
-id("msg").innerHTML="";
-id("msg").className="msg";
-id("sig").className="prim oculto";
-id("sig").innerHTML="Siguiente";
-var c=id("opts");
-c.innerHTML="";
-for(var k=0;k<ops.length;k++){
-var b=document.createElement("button");
-b.innerHTML=ops[k];
-b.setAttribute("data-n",k);
-c.appendChild(b);
+id("txt").innerHTML=p[0];
+id("msg").innerHTML="";id("msg").className="msg";
+id("sig").className="prim oculto";id("sig").innerHTML="Siguiente";
+var c=id("opts");c.innerHTML="";
+for(var k=0;k<ops.length;k++){var b=document.createElement("button");b.innerHTML=ops[k];b.setAttribute("data-n",k);c.appendChild(b);}
 }
-}
-
 function responder(n){
-if(hecho){return;}
-hecho=true;
+if(hecho){return;}hecho=true;
 var bs=id("opts").getElementsByTagName("button");
 for(var k=0;k<bs.length;k++){bs[k].disabled=true;}
-if(n===buena){
-ra++;
-var extra=ra>=3?5:0;
-pt=pt+10+extra;
-bs[n].className="ok";
-id("msg").className="msg ok";
-id("msg").innerHTML=extra>0?"¡Correcto! +10 y +5 extra por racha de "+ra+".":"¡Correcto! +10 puntos.";
-}else{
-ra=0;
-bs[n].className="mal";
-bs[buena].className="ok";
-id("msg").className="msg mal";
-id("msg").innerHTML="Casi. La correcta es: "+ops[buena]+".";
-}
-id("pts").innerHTML=pt;
-id("rak").innerHTML=ra;
+if(n===buena){ra++;var extra=ra>=3?5:0;pt=pt+10+extra;bs[n].className="ok";id("msg").className="msg ok";id("msg").innerHTML=extra>0?"¡Correcto! +10 y +5 extra por racha de "+ra+".":"¡Correcto! +10 puntos.";}
+else{ra=0;bs[n].className="mal";bs[buena].className="ok";id("msg").className="msg mal";id("msg").innerHTML="Casi. La correcta es: "+ops[buena]+".";}
+id("pts").innerHTML=pt;id("rak").innerHTML=ra;
 id("sig").className="prim";
 if(i===Q.length-1){id("sig").innerHTML="Ver resultado";}
 }
-
-function siguiente(){
-i++;
-if(i>=Q.length){terminar();return;}
-pintar();
-}
-
+function siguiente(){i++;if(i>=Q.length){terminar();return;}pintar();}
 function terminar(){
-id("juego").className="oculto";
-id("fin").className="";
+id("juego").className="oculto";id("fin").className="";
 id("total").innerHTML=pt+" pts";
 var r="";
 if(pt>=230){r="🏆 Experto en el caso Sujit. Casi perfecto.";}
@@ -167,18 +108,8 @@ else if(pt>=80){r="🥉 Aprendiz. Ya sabes lo esencial.";}
 else{r="🐣 Recién llegado. Prueba otra vez y sube la racha.";}
 id("rango").innerHTML=r;
 }
-
-id("opts").onclick=function(e){
-var t=e.target;
-if(t.tagName==="BUTTON"&&t.getAttribute("data-n")!==null){
-responder(parseInt(t.getAttribute("data-n"),10));
-}
-};
-
-window.onerror=function(m){
-id("inicio").className="";
-id("inicio").innerHTML='<p style="color:#e0555f">Error en el archivo: '+m+'</p>';
-};
+id("opts").onclick=function(e){var t=e.target;if(t.tagName==="BUTTON"&&t.getAttribute("data-n")!==null){responder(parseInt(t.getAttribute("data-n"),10));}};
+window.onerror=function(m){id("inicio").className="";id("inicio").innerHTML='<p style="color:#e0555f">Error en el archivo: '+m+'</p>';};
 </script>
 </body>
 </html>
