@@ -59,27 +59,25 @@ Si aciertas varias seguidas, ganas puntos extra.</p>
 
 </div>
 <script>
-var D=[
-"¿En qué país vivió Sujit Kumar?|Fiyi|Brasil|India|Australia|0",
-"¿Con qué animal se le relaciona en su apodo?|Con un lobo|Con una gallina|Con un mono|Con un perro|1",
-"¿Cómo se le conoce popularmente?|El niño lobo|El niño gallina|El niño salvaje|El niño pájaro|1",
-"¿Dónde pasó encerrado parte de su infancia?|En un sótano|En un gallinero|En un establo|En un pozo|1",
-"¿Quién lo encerró en el gallinero al morir sus padres?|Su hermano|Su abuelo|Un vecino|Un profesor|1",
-"¿Dónde lo encontraron al rescatarlo?|En el colegio|En medio de una carretera|En el mercado|En la playa|1",
-"¿Qué edad tenía al encontrarlo?|2 años|8 años|15 años|20 años|1",
-"¿Qué hacía con la comida?|La comía con cubiertos|La picoteaba del suelo|No comía|La escondía|1",
-"¿Qué sonido imitaba?|El ladrido de un perro|El cacareo de una gallina|El maullido de un gato|El canto de un pájaro|1",
-"¿Dónde prefería dormir?|En una cama|En el suelo, como las gallinas|En un sofá|En una hamaca|1",
-"¿A qué institución lo llevaron al rescatarlo?|A un hospital infantil|A un asilo de ancianos en Suva|A un orfanato|A una cárcel|1",
-"¿Cuánto tiempo estuvo atado a la cama?|Unos 2 años|Unos 20 años|Unos 5 meses|Toda su vida|1",
-"¿En qué año lo conoció Elizabeth Clayton?|1978|1990|2002|2010|2",
-"¿Qué era Elizabeth Clayton?|Una médica|Una empresaria|Una periodista|Una maestra|1",
-"¿A qué centro lo llevó ella?|Happy Home|Sunny House|Fiji Hospital|Green School|0",
-"¿Qué problema de salud tenía de pequeño?|Epilepsia y parálisis cerebral leve|Sordera total|Ceguera|Ninguno|0",
-"¿Llegó a aprender a hablar normalmente?|Sí, con fluidez|No, nunca desarrolló el lenguaje|Sí, dos idiomas|Hablaba desde el principio|1",
-"¿Qué le pasó en los dedos por escarbar?|Se le curvaron hacia dentro|Se le cayeron las uñas|No le pasó nada|Se le quedaron rígidos|0",
-"¿Cómo se llaman los niños criados por animales?|Niños ferales o salvajes|Niños perdidos|Niños silvestres|Niños salvadores|0",
-"¿Qué enseña un caso como el de Sujit?|Que los niños necesitan cuidado y afecto|Que los animales crían mejor|Que no pasa nada si está solo|Que se aprende solo con el tiempo|0"
+var Q=[
+["¿Cómo se llama el protagonista del caso?","Sujit Kumar",["Mowgli","Trigueros","Pedro Sanchez"]],
+["¿Qué apodo recibió Sujit?","El “niño gallina”",["El “niño pangolin”","El “niño mono”","El “niño perro”"]],
+["¿En qué país vivía?","Fiyi",["España","India","Australia"]],
+["¿Con qué animales se crio?","Con gallinas",["Con lobos","Con vacas","Con monos"]],
+["¿Dónde lo encerraron?","En un gallinero",["En una cueva","En una sauna","En un colegio"]],
+["¿Qué hacía Sujit como las gallinas?","Picotear y cacarear",["Ladrar","Nadar","Rugir"]],
+["¿Cómo se llama la mujer australiana que lo encontró?","Elizabeth Clayton",["María López","Jane Goodall","Wendy Smith"]],
+["¿Dónde estaba Sujit cuando lo encontraron?","En una residencia de ancianos, atado a una cama",["En un zoo","En un bar de copas","En un hospital de Australia"]],
+["¿Qué es un niño salvaje?","Un niño que crece aislado, sin relacionarse con otras personas",["Un niño que juega mucho","Un niño que vive en la ciudad","Un niño que juega mucho a la switch"]],
+["¿Qué le pasó a Sujit cuando lo encontraron?","No podía hablar ni andar",["No podía comer","No podía dormir","No podía ver"]],
+["¿Qué capacidad importante no llegó a desarrollar Sujit?","Hablar",["Andar","Reconocer colores","Pintar"]],
+["Verdadero o falso: hoy Sujit habla con normalidad.","Falso",["Verdadero","Solo habla inglés","Solo habla del atleti"]],
+["¿Qué aprendió Sujit en su recuperación?","Andar y pintar",["Pilotar un avión","Hablar cinco idiomas","Resolver problemas cuanticosr"]],
+["¿Qué enfermedad sufría Sujit?","Epilepsia",["Gripe","Sarampión","Ninguna"]],
+["¿Qué filósofo dijo que el ser humano necesita vivir en sociedad?","Aristóteles",["Diógenes","Newton","Pepe"]],
+["¿Cómo se llama el proceso por el que aprendemos las normas de la sociedad?","Socialización",["Alcolizacion","Respiración","Vacunación"]],
+["Sin socialización, ¿qué no se desarrolla bien?","El lenguaje y las habilidades sociales",["El color del pelo","La altura","La uña del dedo meñique"]],
+["¿Existe el ser humano al margen de la sociedad?","No: sin sociedad no llega a desarrollarse como persona",["Sí, nace sabiendo todo","Sí, aprende solo de los animales","Solo en las películas"]]
 ];
 
 var i=0,pt=0,ra=0,hecho=false;
