@@ -20,8 +20,8 @@ button:hover{background:#26262f}
 .info b{color:#e8b23a}
 .preg{font-size:19px;margin:0 0 14px;min-height:52px;line-height:1.4}
 .msg{font-size:13px;min-height:20px;margin:10px 0 0}
-.msg.ok{background:none;border:none;color:#3fbf7f}
-.msg.mal{background:none;border:none;color:#e0555f}
+.msg.ok{color:#3fbf7f}
+.msg.mal{color:#e0555f}
 .oculto{display:none}
 .puntos{font-family:Georgia,serif;font-size:48px;text-align:center;color:#e8b23a;margin:10px 0}
 </style>
@@ -32,14 +32,14 @@ button:hover{background:#26262f}
 <div id="inicio">
 <h1>¿Existe Mowgli?</h1>
 <p class="sub">El caso de Sujit Kumar, el "niño gallina" de Fiyi.<br>
-Responde 20 preguntas fáciles y suma puntos.<br>
+Responde 18 preguntas y suma puntos.<br>
 Si aciertas varias seguidas, ganas puntos extra.</p>
 <button class="prim" onclick="empezar()">Empezar</button>
 </div>
 
 <div id="juego" class="oculto">
 <div class="info">
-<span>Pregunta <b id="num">1</b>/20</span>
+<span>Pregunta <b id="num">1</b>/18</span>
 <span>Puntos: <b id="pts">0</b></span>
 <span>Racha: <b id="rak">0</b></span>
 </div>
@@ -80,9 +80,17 @@ var Q=[
 ["¿Existe el ser humano al margen de la sociedad?","No: sin sociedad no llega a desarrollarse como persona",["Sí, nace sabiendo todo","Sí, aprende solo de los animales","Solo en las películas"]]
 ];
 
-var i=0,pt=0,ra=0,hecho=false;
+var i=0,pt=0,ra=0,hecho=false,ops=[],buena=0;
 
 function id(x){return document.getElementById(x);}
+
+function barajar(a){
+for(var k=a.length-1;k>0;k--){
+var j=Math.floor(Math.random()*(k+1));
+var t=a[k];a[k]=a[j];a[j]=t;
+}
+return a;
+}
 
 function empezar(){
 i=0;pt=0;ra=0;hecho=false;
@@ -94,22 +102,24 @@ pintar();
 
 function pintar(){
 hecho=false;
-var p=D[i].split("|");
+var q=Q[i];
+ops=barajar([q[1]].concat(q[2]));
+buena=ops.indexOf(q[1]);
 id("num").innerHTML=i+1;
 id("pts").innerHTML=pt;
 id("rak").innerHTML=ra;
-id("prog").style.width=(i/D.length*100)+"%";
-id("txt").innerHTML=p[0];
+id("prog").style.width=(i/Q.length*100)+"%";
+id("txt").innerHTML=q[0];
 id("msg").innerHTML="";
 id("msg").className="msg";
 id("sig").className="prim oculto";
 id("sig").innerHTML="Siguiente";
 var c=id("opts");
 c.innerHTML="";
-for(var k=1;k<=4;k++){
+for(var k=0;k<ops.length;k++){
 var b=document.createElement("button");
-b.innerHTML=p[k];
-b.setAttribute("data-n",k-1);
+b.innerHTML=ops[k];
+b.setAttribute("data-n",k);
 c.appendChild(b);
 }
 }
@@ -117,8 +127,6 @@ c.appendChild(b);
 function responder(n){
 if(hecho){return;}
 hecho=true;
-var p=D[i].split("|");
-var buena=parseInt(p[5],10);
 var bs=id("opts").getElementsByTagName("button");
 for(var k=0;k<bs.length;k++){bs[k].disabled=true;}
 if(n===buena){
@@ -133,17 +141,17 @@ ra=0;
 bs[n].className="mal";
 bs[buena].className="ok";
 id("msg").className="msg mal";
-id("msg").innerHTML="Casi. La correcta es: "+p[buena+1]+".";
+id("msg").innerHTML="Casi. La correcta es: "+ops[buena]+".";
 }
 id("pts").innerHTML=pt;
 id("rak").innerHTML=ra;
 id("sig").className="prim";
-if(i===D.length-1){id("sig").innerHTML="Ver resultado";}
+if(i===Q.length-1){id("sig").innerHTML="Ver resultado";}
 }
 
 function siguiente(){
 i++;
-if(i>=D.length){terminar();return;}
+if(i>=Q.length){terminar();return;}
 pintar();
 }
 
@@ -152,12 +160,12 @@ id("juego").className="oculto";
 id("fin").className="";
 id("total").innerHTML=pt+" pts";
 var r="";
-if(pt>=250){r="🏆 Experto en el caso Sujit. Has acertado casi todo.";}
-else if(pt>=200){r="🥇 Gran conocedor. Muy buen resultado.";}
-else if(pt>=150){r="🥈 Buen trabajo, vas por buen camino.";}
-else if(pt>=100){r="🥉 Aprendiz. Ya sabes lo esencial.";}
+if(pt>=230){r="🏆 Experto en el caso Sujit. Casi perfecto.";}
+else if(pt>=180){r="🥇 Gran conocedor. Muy buen resultado.";}
+else if(pt>=130){r="🥈 Buen trabajo, vas por buen camino.";}
+else if(pt>=80){r="🥉 Aprendiz. Ya sabes lo esencial.";}
 else{r="🐣 Recién llegado. Prueba otra vez y sube la racha.";}
-id("rango").innerHTML=r+"<br>Máximo posible: 290 puntos.";
+id("rango").innerHTML=r;
 }
 
 id("opts").onclick=function(e){
