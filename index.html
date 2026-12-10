@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Existe Mowgli? · El niño gallina de Fiyi</title>
+<style>
+  :root{
+    --card:#15151a; --line:#2b2b35; --text:#f1f1f4;
+    --muted:#9b9bab; --accent:#e8b23a; --ok:#3fbf7f; --bad:#e0555f;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;padding:24px 16px;
+    background:radial-gradient(circle at 50% -10%,#1c1c25 0%,#0a0a0c 55%);
+    color:var(--text);font-family:"Trebuchet MS",Verdana,sans-serif;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .wrap{width:100%;max-width:700px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+        padding:26px 22px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+  h1{font-family:Georgia,serif;font-size:clamp(26px,6vw,42px);margin:0 0 10px;
+     text-align:center;color:var(--accent);letter-spacing:.5px}
+  .sub{text-align:center;color:var(--muted);font-size:15px;line-height:1.55;margin:0 0 22px}
+  .btn{display:block;width:100%;padding:14px 16px;margin:10px 0;
+       background:#1d1d24;color:var(--text);border:1px solid var(--line);
+       border-radius:12px;font-size:16px;font-family:inherit;cursor:pointer;
+       text-align:left;transition:.15s}
+  .btn:hover:not(:disabled){background:#26262f;border-color:#3d3d4a}
+  .btn:disabled{cursor:default}
+  .btn.ok{background:rgba(63,191,127,.16);border-color:var(--ok);color:#b9f5d6}
+  .btn.bad{background:rgba(224,85,95,.16);border-color:var(--bad);color:#ffc4c8}
+  .primary{text-align:center;background:var(--accent);color:#141414;border:none;
+           font-weight:bold;letter-spacing:.5px}
+  .primary:hover{background:#f2c258}
+  .top{display:flex;justify-content:space-between;align-items:center;
+       font-size:13px;color:var(--muted);margin-bottom:6px;letter-spacing:.5px}
+  .top b{color:var(--accent)}
+  .bar{height:6px;background:#22222b;border-radius:99px;overflow:hidden;margin:10px 0 20px}
+  .bar span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+  .q{font-size:clamp(18px,3.4vw,22px);line-height:1.45;margin:0 0 18px;min-height:60px}
+  .fb{font-size:14px;line-height:1.5;margin:14px 0 0;min-height:22px}
+  .fb.ok{color:var(--ok)}
+  .fb.bad{color:var(--bad)}
+  .score{font-family:Georgia,serif;font-size:56px;text-align:center;color:var(--accent);margin:8px 0}
+  .rank{text-align:center;font-size:18px;margin:0 0 8px}
+  .note{text-align:center;color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 18px}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+
+    <section id="start">
+      <h1>¿Existe Mowgli?</h1>
+      <p class="sub">El caso de Sujit Kumar, el <b>“niño gallina”</b> de Fiyi.<br>
+      Responde 20 preguntas fáciles y suma puntos.<br>
+      Si aciertas varias seguidas, ganas puntos extra.</p>
+      <button class="btn primary" onclick="startGame()">Empezar</button>
+    </section>
+
+    <section id="game" class="hide">
+      <div class="top">
+        <span>Pregunta <b id="num">1</b>/20</span>
+        <span>Puntos: <b id="pts">0</b></span>
+        <span>Racha: <b id="strk">0</b></span>
+      </div>
+      <div class="bar"><span id="prog"></span></div>
+      <p class="q" id="qtext"></p>
+      <div id="opts"></div>
+      <p class="fb" id="fb"></p>
+      <button class="btn primary hide" id="nextBtn" onclick="nextQuestion()">Siguiente</button>
+    </section>
+
+    <section id="end" class="hide">
+      <h1>¡Fin!</h1>
+      <div class="score" id="finalScore">0</div>
+      <p class="rank" id="rank"></p>
+      <p class="note" id="endNote"></p>
+      <button class="btn primary" onclick="startGame()">Jugar otra vez</button>
+    </section>
+
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  {q:"¿En qué país vivió Sujit Kumar?",
+   o:["Fiyi","Brasil","India","Australia"], a:0},
+  {q:"¿Con qué animal se le relaciona en su apodo?",
+   o:["Con un lobo","Con una gallina","Con un mono","Con un perro"], a:1},
+  {q:"¿Cómo se le conoce popularmente?",
+   o:["El niño lobo","El niño gallina","El niño salvaje","El niño pájaro"], a:1},
+  {q:"¿Dónde pasó encerrado parte de su infancia?",
+   o:["En un sótano","En un gallinero","En un establo","En un pozo"], a:1},
+  {q:"¿Quién lo encerró en el gallinero después de morir sus padres?",
+   o:["Su hermano","Su abuelo","Un vecino","Un profesor"], a:1},
+  {q:"¿Dónde lo encontraron cuando lo rescataron?",
+   o:["En el colegio","En medio de una carretera","En el mercado","En la playa"], a:1},
+  {q:"¿Qué edad tenía aproximadamente cuando lo encontraron?",
+   o:["2 años","8 años","15 años","20 años"], a:1},
+  {q:"¿Qué hacía con la comida?",
+   o:["Se la comía con cubiertos","La picoteaba del suelo","No comía nada","La escondía"], a:1},
+  {q:"¿Qué sonido imitaba?",
+   o:["El ladrido de un perro","El cacareo de una gallina","El maullido de un gato","El canto de un pájaro"], a:1},
+  {q:"¿Dónde prefería dormir?",
+   o:["En una cama","En el suelo, como las gallinas","En un sofá","En una hamaca"], a:1},
+  {q:"¿A qué institución lo llevaron al rescatarlo?",
+   o:["A un hospital infantil","A un asilo de ancianos en Suva","A un orfanato","A una cárcel"], a:1},
+  {q:"¿Cuánto tiempo estuvo atado a la cama en ese centro?",
+   o:["Unos 2 años","Unos 20 años","Unos 5 meses","Toda su vida"], a:1},
+  {q:"¿En qué año lo conoció Elizabeth Clayton?",
+   o:["1978","1990","2002","2010"], a:2},
+  {q:"¿Qué era Elizabeth Clayton?",
+   o:["Una médica","Una empresaria","Una periodista","Una maestra"], a:1},
+  {q:"¿A qué centro lo llevó ella para ayudarle?",
+   o:["Happy Home","Sunny House","Fiji Hospital","Green School"], a:0},
+  {q:"¿Qué problema de salud tenía Sujit de pequeño?",
+   o:["Epilepsia y parálisis cerebral leve","Sordera total","Ceguera","Ninguno"], a:0},
+  {q:"¿Llegó a aprender a hablar?",
+   o:["Sí, con fluidez","
